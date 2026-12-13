@@ -42,14 +42,14 @@ echo "Dotfiles checked out to $WORK_TREE."
 
 SETUP_DIR="$WORK_TREE/dotfiles-setup"
 if [[ -f "$SETUP_DIR/pkglist-repo.txt" ]]; then
-  read -r -p "Install official repo packages from pkglist-repo.txt? [y/N] " ans
+  read -r -p "Install official repo packages from pkglist-repo.txt? [y/N] " ans </dev/tty || ans="n"
   if [[ "$ans" =~ ^[Yy]$ ]]; then
     sudo pacman -S --needed - < "$SETUP_DIR/pkglist-repo.txt"
   fi
 fi
 
 if [[ -f "$SETUP_DIR/pkglist-aur.txt" ]] && command -v paru >/dev/null 2>&1; then
-  read -r -p "Install AUR packages from pkglist-aur.txt? [y/N] " ans
+  read -r -p "Install AUR packages from pkglist-aur.txt? [y/N] " ans </dev/tty || ans="n"
   if [[ "$ans" =~ ^[Yy]$ ]]; then
     paru -S --needed - < "$SETUP_DIR/pkglist-aur.txt"
   fi

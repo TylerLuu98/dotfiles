@@ -1,0 +1,68 @@
+# =============================================================================
+# Lazygit Configuration — Senior Developer Setup (v0.67+)
+# Path: ~/.config/lazygit/config.yml
+# =============================================================================
+
+gui:
+  nerdFontsVersion: "3"
+  border: rounded
+  showFileTree: true
+  showBranchCommitHash: true
+  showDivergenceFromBaseBranch: arrowAndNumber
+  showRandomTip: false
+  showCommandLog: false
+  mouseEvents: true
+  scrollHeight: 3
+  scrollPastBottom: false
+  sidePanelWidth: 0.30
+  expandFocusedSidePanel: true
+  mainPanelSplitMode: flexible
+  # Neutral dark selection + vivid Dracula accents (no purple background)
+  theme:
+    activeBorderColor:
+      - "#50fa7b"
+      - bold
+    inactiveBorderColor:
+      - "#585858"
+    searchingActiveBorderColor:
+      - "#f1fa8c"
+      - bold
+    optionsTextColor:
+      - "#8be9fd"
+    selectedLineBgColor:
+      - "#262626"
+    cherryPickedCommitBgColor:
+      - "#2b303b"
+    cherryPickedCommitFgColor:
+      - "#ff79c6"
+    markedBaseCommitBgColor:
+      - "#2b303b"
+    markedBaseCommitFgColor:
+      - "#f1fa8c"
+    unstagedChangesColor:
+      - "#ff5555"
+    defaultFgColor:
+      - "#f8f8f2"
+git:
+  autoFetch: true
+  autoRefresh: true
+  fetchAll: true
+  parseEmoji: true
+  diffRenderers:
+    - colorArg: always
+      type: rawGit
+  log:
+    order: topo-order
+    showGraph: always
+    showWholeGraph: false
+os:
+  editPreset: "nvim"
+refresher:
+  refreshInterval: 10
+  fetchInterval: 60
+update:
+  # Managed by pacman on Arch/CachyOS
+  method: never
+disableStartupPopups: true
+notARepository: prompt
+promptToReturnFromSubprocess: false

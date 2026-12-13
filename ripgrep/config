@@ -1,0 +1,20 @@
+# =============================================================================
+# Ripgrep Configuration (~/.config/ripgrep/config)
+# Referenced via RIPGREP_CONFIG_PATH in ~/.config/fish/conf.d/10-env.fish
+# =============================================================================
+
+# Case-insensitive unless the pattern contains uppercase letters
+--smart-case
+
+# Search hidden files/dirs (e.g. .github, .env.example) but skip noise
+--hidden
+--glob=!.git/*
+--glob=!node_modules/*
+--glob=!package-lock.json
+--glob=!pnpm-lock.yaml
+--glob=!yarn.lock
+--glob=!Cargo.lock
+
+# Truncate very long minified lines instead of flooding the terminal
+--max-columns=200
+--max-columns-preview

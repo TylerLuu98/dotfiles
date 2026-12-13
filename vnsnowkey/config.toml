@@ -1,0 +1,222 @@
+# VNSnowKey Configuration File (~/.config/vnsnowkey/config.toml)
+
+[general]
+config_version = 9
+vietnamese_enabled = true
+input_method = "Telex"
+output_charset = "Unicode"
+autostart = true
+osd_enabled = true
+remember_per_app_lang = true
+bypass_password_dialogs = true
+safe_mode = false
+
+[typing]
+free_tone_marking = true
+modern_tone_style = true
+spellcheck_enabled = true
+auto_restore_english = false
+shorthand_initial_consonant = false
+shorthand_final_consonant = false
+macro_enabled = true
+macro_auto_case = true
+
+[shortcuts]
+toggle_primary = "Ctrl+Space"
+toggle_secondary = ""
+toggle_extra = ""
+restore_word = ""
+panic_safe_mode = "Ctrl+Alt+Pause"
+
+[output]
+default_method = "xkb_keymap"
+default_delay_us = 0
+clipboard_restore_delay_ms = 45
+reset_on_mouse_click = true
+reset_on_focus_change = true
+reset_on_navigation_keys = true
+buffer_timeout_ms = 15000
+stats_enabled = false
+debug_redacted = false
+
+[macros]
+"hn" = "Hà Nội"
+"tphcm" = "Thành phố Hồ Chí Minh"
+"vn" = "Việt Nam"
+
+[[app_profiles]]
+app_class = "keepassxc"
+mode = "excluded"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = false
+
+[[app_profiles]]
+app_class = "bitwarden"
+mode = "excluded"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = false
+
+[[app_profiles]]
+app_class = "firefox"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "navigator"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "chromium"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "chromium-browser"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "google-chrome"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "com.google.chrome"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "brave"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "vivaldi"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "microsoft-edge"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "com.microsoft.edge"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "opera"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "epiphany"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "zen"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "librewolf"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "floorp"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "waterfox"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "falkon"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "konqueror"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "krunner"
+mode = "default"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 0
+autocomplete_fix = true
+
+[[app_profiles]]
+app_class = "minecraft"
+mode = "game_mode"
+output_method = "xkb_keymap"
+use_custom_output_method = false
+delay_us = 2000
+autocomplete_fix = false
+

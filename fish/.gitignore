@@ -1,0 +1,11 @@
+# Machine-specific secrets & local overrides
+config.local.fish
+
+# Auto-generated universal variables (machine/session state)
+fish_variables
+fish_variables.*
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*~

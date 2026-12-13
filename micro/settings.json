@@ -1,0 +1,11 @@
+{
+    "autoclose": true,
+    "autoindent": true,
+    "clipboard": "external",
+    "colorscheme": "dracula-tc",
+    "mkparents": true,
+    "ruler": true,
+    "softwrap": true,
+    "tabsize": 4,
+    "tabstospaces": true
+}

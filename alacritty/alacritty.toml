@@ -1,0 +1,168 @@
+# =============================================================================
+# Alacritty 0.17+ Configuration — Senior Developer Setup
+# =============================================================================
+# Path: ~/.config/alacritty/alacritty.toml
+# Docs: man 5 alacritty
+# =============================================================================
+
+[general]
+# Auto-reload config immediately when this file is edited
+live_config_reload = true
+
+[env]
+# xterm-256color avoids "unknown terminal type: alacritty" when SSH-ing to remote servers
+TERM = "xterm-256color"
+
+[terminal]
+# Use Fish as the default shell
+[terminal.shell]
+program = "/usr/bin/fish"
+
+[window]
+# Comfortable breathing room around terminal content
+padding = { x = 12, y = 10 }
+dynamic_padding = true
+
+# Full window borders (change to "None" if using a tiling WM like Hyprland/i3)
+decorations = "Full"
+
+# Slight transparency (set to 1.0 for completely solid background)
+opacity = 0.96
+blur = true
+
+title = "Alacritty"
+dynamic_title = true
+startup_mode = "Windowed"
+
+[window.class]
+instance = "Alacritty"
+general = "Alacritty"
+
+[bell]
+# Disable visual bell flash on tab completion or invalid key
+duration = 0
+
+[scrolling]
+# Large scrollback buffer for long build/test logs
+history = 50000
+multiplier = 3
+
+[font]
+# JetBrainsMono Nerd Font (installed on system, full icon support for eza/Pure/nvim)
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
+italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
+bold_italic = { family = "JetBrainsMono Nerd Font", style = "Bold Italic" }
+
+size = 11.5
+# Slight vertical line spacing for long coding sessions
+offset = { x = 0, y = 1 }
+
+# =============================================================================
+# Colors — Deep Neutral Dark Obsidian background + High-Contrast Vivid Text
+# (Synced with Fish / bat / fzf Dracula text colors, without purple-gray bg)
+# =============================================================================
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[colors.primary]
+background = "#0e1014"
+foreground = "#f8f8f2"
+dim_foreground = "#9ca3af"
+bright_foreground = "#ffffff"
+
+[colors.cursor]
+text = "#0e1014"
+cursor = "#f8f8f2"
+
+[colors.vi_mode_cursor]
+text = "#0e1014"
+cursor = "#50fa7b"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2b303b"
+
+[colors.search.matches]
+foreground = "#0e1014"
+background = "#f1fa8c"
+
+[colors.search.focused_match]
+foreground = "#0e1014"
+background = "#50fa7b"
+
+[colors.hints.start]
+foreground = "#0e1014"
+background = "#ffb86c"
+
+[colors.hints.end]
+foreground = "#f8f8f2"
+background = "#2b303b"
+
+[colors.normal]
+black   = "#1c1f26"
+red     = "#ff5555"
+green   = "#50fa7b"
+yellow  = "#f1fa8c"
+blue    = "#6cb6ff"
+magenta = "#ff79c6"
+cyan    = "#8be9fd"
+white   = "#f8f8f2"
+
+[colors.bright]
+black   = "#6b7280"
+red     = "#ff6e6e"
+green   = "#69ff94"
+yellow  = "#ffffa5"
+blue    = "#8cc8ff"
+magenta = "#ff92df"
+cyan    = "#a4ffff"
+white   = "#ffffff"
+
+[cursor]
+style = { shape = "Beam", blinking = "On" }
+vi_mode_style = { shape = "Block", blinking = "Off" }
+blink_interval = 500
+unfocused_hollow = true
+
+[selection]
+# Automatically copy selected text to system clipboard
+save_to_clipboard = true
+semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
+
+[mouse]
+hide_when_typing = true
+
+# Clickable URLs (Ctrl+Shift+U to open via keyboard hint, or mouse click)
+[[hints.enabled]]
+command = "xdg-open"
+hyperlinks = true
+post_processing = true
+persist = false
+mouse.enabled = true
+binding = { key = "U", mods = "Control|Shift" }
+regex = "(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\u0000-\u001F\u007F-\u009F<>\"\\s{-}\\^⟨⟩`]+"
+
+[keyboard]
+bindings = [
+    # Clipboard
+    { key = "C", mods = "Control|Shift", action = "Copy" },
+    { key = "V", mods = "Control|Shift", action = "Paste" },
+
+    # Font size zoom
+    { key = "Equals", mods = "Control", action = "IncreaseFontSize" },
+    { key = "Plus",   mods = "Control", action = "IncreaseFontSize" },
+    { key = "Minus",  mods = "Control", action = "DecreaseFontSize" },
+    { key = "Key0",   mods = "Control", action = "ResetFontSize" },
+
+    # Search & Vi-mode scrollback navigation
+    { key = "F",     mods = "Control|Shift", action = "SearchForward" },
+    { key = "B",     mods = "Control|Shift", action = "SearchBackward" },
+    { key = "Space", mods = "Control|Shift", action = "ToggleViMode" },
+
+    # Spawn a new Alacritty window in the same working directory
+    { key = "N", mods = "Control|Shift", action = "CreateNewWindow" },
+
+    # Clear scrollback & screen
+    { key = "K", mods = "Control|Shift", action = "ClearHistory" },
+]

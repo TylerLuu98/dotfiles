@@ -1,0 +1,9 @@
+# =============================================================================
+# Bat Configuration (~/.config/bat/config)
+# Applies globally (inside Fish, Bash, scripts, and man pager)
+# =============================================================================
+
+--theme="Dracula"
+--style="numbers,changes,header"
+--italic-text=always
+--paging=auto

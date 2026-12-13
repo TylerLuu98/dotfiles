@@ -16,26 +16,30 @@ if [[ -z "$REPO_URL" ]]; then
   exit 1
 fi
 
-if [[ -d "$DOTFILES_DIR" ]]; then
-  echo "Existing bare repo found at $DOTFILES_DIR. Pulling latest..."
-else
-  git clone --bare "$REPO_URL" "$DOTFILES_DIR"
-fi
-
 dotfiles() {
   git --git-dir="$DOTFILES_DIR" --work-tree="$WORK_TREE" "$@"
 }
+
+if [[ -d "$DOTFILES_DIR" ]]; then
+  echo "Existing bare repo found at $DOTFILES_DIR. Fetching latest..."
+  dotfiles fetch origin main
+  dotfiles update-ref refs/heads/main refs/remotes/origin/main
+else
+  git clone --bare "$REPO_URL" "$DOTFILES_DIR"
+fi
 
 dotfiles config --local status.showUntrackedFiles no
 
 if ! dotfiles checkout 2>/dev/null; then
   echo "Backing up conflicting files to $BACKUP_DIR..."
   mkdir -p "$BACKUP_DIR"
-  dotfiles checkout 2>&1 | grep -E "^\s+" | awk '{print $1}' | while read -r file; do
-    mkdir -p "$BACKUP_DIR/$(dirname "$file")"
-    mv "$WORK_TREE/$file" "$BACKUP_DIR/$file"
-  done
-  dotfiles checkout
+  while IFS= read -r -d '' file; do
+    if [[ -e "$WORK_TREE/$file" || -L "$WORK_TREE/$file" ]]; then
+      mkdir -p "$BACKUP_DIR/$(dirname "$file")"
+      mv "$WORK_TREE/$file" "$BACKUP_DIR/$file"
+    fi
+  done < <(dotfiles ls-tree -r --name-only -z HEAD)
+  dotfiles checkout -f HEAD
 fi
 
 echo "Dotfiles checked out to $WORK_TREE."

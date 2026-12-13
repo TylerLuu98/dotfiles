@@ -123,6 +123,52 @@ if type -q kubectl
     abbr -a kex 'kubectl exec -it'
 end
 
+# --- Package Management (Arch / CachyOS) ---
+if type -q paru
+    abbr -a up 'paru -Syu'
+    abbr -a pi 'paru -S'
+    abbr -a pr 'paru -Rns'
+    abbr -a pss 'paru -Ss'
+    abbr -a pq 'pacman -Qs'
+else if type -q pacman
+    abbr -a up 'sudo pacman -Syu'
+    abbr -a pi 'sudo pacman -S'
+    abbr -a pr 'sudo pacman -Rns'
+    abbr -a pss 'pacman -Ss'
+    abbr -a pq 'pacman -Qs'
+end
+
+# --- Systemd & Logs ---
+if type -q systemctl
+    abbr -a sc 'sudo systemctl'
+    abbr -a scs 'systemctl status'
+    abbr -a scu 'systemctl --user'
+    abbr -a scus 'systemctl --user status'
+end
+
+if type -q journalctl
+    abbr -a jc 'journalctl -xeu'
+    abbr -a jcu 'journalctl --user -xeu'
+end
+
+# --- CLI Utilities ---
+if type -q tv
+    abbr -a tvd 'tv dotfiles'
+    abbr -a tvt 'tv text'
+end
+
+if type -q btop
+    abbr -a top btop
+end
+
+if type -q micro
+    abbr -a m micro
+end
+
+if type -q atuin
+    abbr -a ats 'atuin sync'
+end
+
 # --- Pipeline / Anywhere abbreviations ---
 abbr -a --position anywhere -- G '| rg'
 abbr -a --position anywhere -- J '| jq .'
